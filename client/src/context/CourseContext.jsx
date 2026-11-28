@@ -8,11 +8,12 @@ import {
 } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useAppConfig } from "./AppContext";
 
 const CourseContext = createContext();
 
 export const CourseProvider = ({ children }) => {
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const { backendUrl } = useAppConfig();
 
   const [allCourses, setAllCourses] = useState([]);
   const [loading, setLoading] = useState(true);

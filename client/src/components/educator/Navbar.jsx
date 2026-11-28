@@ -46,7 +46,7 @@ function Navbar() {
           ) : (
             <img
               className="w-10 h-10 rounded-full ring-2 ring-gray-200 hover:ring-purple-300 transition-all"
-              src={assets.profile_img}
+              src={assets.user_icon}
               alt="Profile"
             />
           )}

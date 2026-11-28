@@ -11,6 +11,7 @@ import {
   calculateChapterTime,
   calculateCourseDuration,
   calculateNumOfLectures,
+  normalizeCourse,
 } from "../../utils/courseHelpers";
 import Footer from "../../components/students/Footer";
 import { toast } from "react-toastify";
@@ -52,26 +53,16 @@ function CourseDetails() {
     });
   };
 
-  // ✅ Fetch course details DIRECTLY (fix loading forever)
-  const fetchCourseDetails = async () => {
+  // Fetch course details from the server
+  const fetchCourseDetails = useCallback(async () => {
     try {
       setLoading(true);
 
       const { data } = await axios.get(`${backendUrl}/api/courses/${id}`);
 
       if (data?.status === "success") {
-        const course = data?.data?.course;
-
-        // ✅ safety defaults
-        course.courseContent = Array.isArray(course.courseContent)
-          ? course.courseContent
-          : [];
-        course.courseRatings = Array.isArray(course.courseRatings)
-          ? course.courseRatings
-          : [];
-        course.enrolledStudents = Array.isArray(course.enrolledStudents)
-          ? course.enrolledStudents
-          : [];
+        // Safe defaults
+        const course = normalizeCourse(data?.data?.course);
         course.educator = course.educator || { name: "Unknown", imageUrl: "" };
 
         setCourseData(course);
@@ -85,12 +76,12 @@ function CourseDetails() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [backendUrl, id]);
 
   useEffect(() => {
     if (!id) return;
     fetchCourseDetails();
-  }, [id]);
+  }, [id, fetchCourseDetails]);
 
   useEffect(() => {
     setIsAlreadyEnrolled(
@@ -98,7 +89,7 @@ function CourseDetails() {
     );
   }, [enrolledCourses, id]);
 
-  // ✅ FREE ENROLL (Replaces payment)
+  // Enroll in the course (free)
   const enrollCourse = async () => {
     try {
       if (!userData) return toast.warn("Login to Enroll");
@@ -155,6 +146,8 @@ function CourseDetails() {
           </h1>
 
           {showFullDesc ? (
+            // Note: this HTML comes from the educator's editor. Sanitize it
+            // (e.g. with DOMPurify) if untrusted educators can create courses.
             <p
               className="pt-4 md:text-base text-small break-words"
               dangerouslySetInnerHTML={{ __html: courseData.courseDescription }}
@@ -286,6 +279,7 @@ function CourseDetails() {
             <h3 className="text-xl font-semibold text-gray-800">
               Course Description
             </h3>
+            {/* Note: educator HTML, see the sanitize note above */}
             <p
               className="pt-3 rich-text break-words"
               dangerouslySetInnerHTML={{

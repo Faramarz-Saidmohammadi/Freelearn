@@ -1,5 +1,33 @@
 import humanizeDuration from "humanize-duration";
 
+// Check that a course id from the URL or data is usable
+export const isValidCourseId = (courseId) => {
+  return Boolean(
+    courseId &&
+      String(courseId).trim() &&
+      String(courseId) !== "undefined" &&
+      String(courseId) !== "null",
+  );
+};
+
+// Make sure the course arrays always exist (avoids crashes on old data)
+export const normalizeCourse = (course) => {
+  if (!course) return null;
+
+  return {
+    ...course,
+    courseContent: Array.isArray(course.courseContent)
+      ? course.courseContent
+      : [],
+    courseRatings: Array.isArray(course.courseRatings)
+      ? course.courseRatings
+      : [],
+    enrolledStudents: Array.isArray(course.enrolledStudents)
+      ? course.enrolledStudents
+      : [],
+  };
+};
+
 export function calculateRatings(course) {
   if (!course?.courseRatings?.length) {
     return 0;

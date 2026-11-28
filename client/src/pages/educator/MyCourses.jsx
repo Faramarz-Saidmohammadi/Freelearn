@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import axios from "axios";
@@ -9,12 +9,12 @@ import EmptySection from "../../components/common/EmptySection";
 import { assets } from "../../assets/assets";
 
 function MyCourses() {
-  const { backendUrl } = useAppConfig(); // ✅ currency removed
+  const { backendUrl } = useAppConfig();
   const navigate = useNavigate();
   const { isEducator, getToken } = useAuth();
   const [courses, setCourses] = useState(null);
 
-  const fetchEduCourses = async () => {
+  const fetchEduCourses = useCallback(async () => {
     try {
       const token = await getToken();
 
@@ -28,12 +28,12 @@ function MyCourses() {
     } catch (error) {
       toast.error(error.message);
     }
-  };
+  }, [backendUrl, getToken]);
 
   useEffect(() => {
     if (!isEducator) return;
     fetchEduCourses();
-  }, [isEducator]);
+  }, [isEducator, fetchEduCourses]);
 
   return courses ? (
     <div className="h-screen flex flex-col items-start justify-between md:p-8 md:pb-0 p-4 pb-0">
@@ -98,7 +98,7 @@ function MyCourses() {
           </table>
         </div>
 
-        {/* ✅ FreeLearn Badge */}
+        {/* FreeLearn Badge */}
         {courses.length > 0 && (
           <p className="text-green-600 font-semibold mt-4 text-sm">
             ✅ All courses on FREELEARN are 100% free

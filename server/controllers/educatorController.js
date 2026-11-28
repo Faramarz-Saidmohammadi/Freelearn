@@ -4,10 +4,31 @@ import cloudinary from "../configs/cloudinary.js";
 import Course from "../models/Course.js";
 import User from "../models/User.js";
 
-// ✅ helper: get clerk userId safely
-const getUserId = (req) => req?.auth?.userId;
+// Helper: get the Clerk userId of the current request
+const getUserId = (req) => req.auth()?.userId;
 
-// ✅ Update role to educator
+// Build the list of { student, courseTitle } for all given courses
+const buildEnrolledStudentsData = async (courses) => {
+  const enrolledStudentsData = [];
+
+  for (const course of courses) {
+    const students = await User.find(
+      { _id: { $in: course.enrolledStudents || [] } },
+      "name imageUrl"
+    );
+
+    students.forEach((student) => {
+      enrolledStudentsData.push({
+        student,
+        courseTitle: course.courseTitle,
+      });
+    });
+  }
+
+  return enrolledStudentsData;
+};
+
+// Update role to educator
 export const updateRoleToEducator = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -32,7 +53,7 @@ export const updateRoleToEducator = async (req, res) => {
   }
 };
 
-// ✅ Add New Course (FREELEARN)
+// Add a new course
 export const addCourse = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -74,8 +95,7 @@ export const addCourse = async (req, res) => {
       });
     }
 
-    // ✅ FIX: Accept courseDescription as shortDesc
-    // Your frontend sends: courseTitle + courseDescription + courseContent
+    // Read title and description (older field names are also accepted)
     const finalTitle = parsedCourseData.courseTitle || parsedCourseData.title || "";
     const finalDesc =
       parsedCourseData.courseDescription ||
@@ -97,17 +117,15 @@ export const addCourse = async (req, res) => {
       });
     }
 
-    // ✅ Force free system
+    // Force free system
     parsedCourseData.educator = userId;
     parsedCourseData.isPublished = true;
-    parsedCourseData.coursePrice = 0;
-    parsedCourseData.discount = 0;
 
-    // ✅ Make sure backend always saves correct fields
+    // Make sure backend always saves correct fields
     parsedCourseData.courseTitle = finalTitle;
     parsedCourseData.courseDescription = finalDesc;
 
-    // ✅ Upload to Cloudinary
+    // Upload to Cloudinary
     const imageUpload = await cloudinary.uploader.upload(imageFile.path, {
       folder: process.env.CLOUDINARY_FOLDER || "lms",
     });
@@ -115,7 +133,7 @@ export const addCourse = async (req, res) => {
 
     const newCourse = await Course.create(parsedCourseData);
 
-    // ✅ Delete temp uploaded file
+    // Delete temp uploaded file
     try {
       await fs.promises.unlink(imageFile.path);
     } catch (err) {
@@ -136,7 +154,7 @@ export const addCourse = async (req, res) => {
   }
 };
 
-// ✅ Get Educator Courses
+// Get Educator Courses
 export const getEducatorCourses = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -162,7 +180,7 @@ export const getEducatorCourses = async (req, res) => {
   }
 };
 
-// ✅ Educator Dashboard (FREE system)
+// Educator dashboard stats
 export const educatorDashboardData = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -182,11 +200,14 @@ export const educatorDashboardData = async (req, res) => {
       totalStudents += course.enrolledStudents?.length || 0;
     });
 
+    const enrolledStudentsData = await buildEnrolledStudentsData(courses);
+
     return res.status(200).json({
       status: "success",
       data: {
         totalCourses,
         totalStudents,
+        enrolledStudentsData,
       },
     });
   } catch (error) {
@@ -195,7 +216,7 @@ export const educatorDashboardData = async (req, res) => {
   }
 };
 
-// ✅ Get Enrolled Students Data (FREE system)
+// Get enrolled students data
 export const getEnrolledStudentsData = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -208,21 +229,7 @@ export const getEnrolledStudentsData = async (req, res) => {
 
     const courses = await Course.find({ educator: userId });
 
-    const enrolledStudentsData = [];
-
-    for (const course of courses) {
-      const students = await User.find(
-        { _id: { $in: course.enrolledStudents || [] } },
-        "name imageUrl"
-      );
-
-      students.forEach((student) => {
-        enrolledStudentsData.push({
-          student,
-          courseTitle: course.courseTitle,
-        });
-      });
-    }
+    const enrolledStudentsData = await buildEnrolledStudentsData(courses);
 
     return res.status(200).json({
       status: "success",

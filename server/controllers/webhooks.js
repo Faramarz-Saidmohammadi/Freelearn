@@ -1,7 +1,7 @@
 import { Webhook } from "svix";
 import User from "../models/User.js";
 
-// ✅ Clerk Webhook Controller (ONLY)
+// Clerk webhook: keeps the User collection in sync with Clerk
 export const clerkwebhook = async (req, res) => {
   try {
     const secret = process.env.CLERK_WEBHOOK_SECRET;
@@ -15,30 +15,35 @@ export const clerkwebhook = async (req, res) => {
 
     const wh = new Webhook(secret);
 
-    // ✅ req.body is Buffer because of express.raw()
+    // req.body is Buffer because of express.raw()
     const payload = req.body.toString("utf8");
 
-    // ✅ Verify Signature
+    // Verify Signature
     wh.verify(payload, {
       "svix-id": req.headers["svix-id"],
       "svix-timestamp": req.headers["svix-timestamp"],
       "svix-signature": req.headers["svix-signature"],
     });
 
-    // ✅ Parse JSON payload
+    // Parse JSON payload
     const { data, type } = JSON.parse(payload);
 
-    // ✅ Handle events
+    // Handle events
     switch (type) {
       case "user.created": {
         const userData = {
-          _id: data.id,
           email: data.email_addresses?.[0]?.email_address || "",
-          name: `${data.first_name || ""} ${data.last_name || ""}`.trim(),
+          name:
+            `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+            "New User",
           imageUrl: data.image_url || "",
         };
 
-        await User.create(userData);
+        // Upsert: the user may already exist (created by ensureUserExists)
+        await User.findByIdAndUpdate(data.id, userData, {
+          upsert: true,
+          new: true,
+        });
 
         return res.status(200).json({
           status: "success",

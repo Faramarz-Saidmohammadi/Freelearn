@@ -9,13 +9,14 @@ import {
   useState,
 } from "react";
 import { toast } from "react-toastify";
+import { useAppConfig } from "./AppContext";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const { getToken } = useAuthentication();
   const { user, isLoaded } = useUser();
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const { backendUrl } = useAppConfig();
 
   const [userData, setUserData] = useState(null);
   const [isEducator, setIsEducator] = useState(false);

@@ -51,7 +51,7 @@ function CourseCard({ course }) {
               </p>
             </div>
 
-            {/* ✅ FreeLearn badge */}
+            {/* FreeLearn badge */}
             <p className="text-green-600 font-semibold text-sm mt-2">
               FREELEARN • 100% Free
             </p>

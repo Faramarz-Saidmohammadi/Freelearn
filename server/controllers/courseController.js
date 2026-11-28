@@ -2,12 +2,12 @@ import mongoose from "mongoose";
 import Course from "../models/Course.js";
 import User from "../models/User.js";
 
-// ✅ Get all published courses for students
+// Get all published courses for students
 export const getAllCourses = async (req, res) => {
   try {
     const courses = await Course.find({ isPublished: true })
       .sort({ createdAt: -1 })
-      .select("-courseContent"); // ✅ faster list, details page loads content
+      .select("-courseContent"); // faster list, details page loads content
 
     const educatorIds = [...new Set(courses.map((c) => c.educator))];
 
@@ -46,7 +46,7 @@ export const getAllCourses = async (req, res) => {
   }
 };
 
-// ✅ Get course by ID (Details page)
+// Get course by ID (Details page)
 export const getCourseId = async (req, res) => {
   try {
     const { id } = req.params;
@@ -67,13 +67,13 @@ export const getCourseId = async (req, res) => {
       });
     }
 
-    // ✅ attach educator
+    // attach educator
     const educator = await User.findById(course.educator, "name imageUrl");
 
     const courseObj = course.toObject();
     courseObj.educator = educator || { name: "Unknown", imageUrl: "" };
 
-    // ✅ Security: hide non-preview lectureUrl in public details
+    // Security: hide non-preview lectureUrl in public details
     if (Array.isArray(courseObj.courseContent)) {
       courseObj.courseContent.forEach((chapter) => {
         chapter.chapterContent?.forEach((lecture) => {

@@ -1,7 +1,7 @@
 import Hero from "../../components/students/Hero";
 import Companies from "../../components/students/Companies";
 import CoursesSection from "../../components/students/CoursesSection";
-import TestemonialsSection from "../../components/students/TestemonialsSection";
+import TestimonialsSection from "../../components/students/TestimonialsSection";
 import CallToAction from "../../components/students/CallToAction";
 import Footer from "../../components/students/Footer";
 
@@ -11,7 +11,7 @@ function Home() {
       <Hero />
       <Companies />
       <CoursesSection />
-      <TestemonialsSection />
+      <TestimonialsSection />
       <CallToAction />
       <Footer />
     </div>

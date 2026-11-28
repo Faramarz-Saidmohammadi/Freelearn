@@ -3,7 +3,7 @@ import { clerkClient } from "@clerk/express";
 // Middleware (Protect Educator Routes)
 export const protectEducator = async (req, res, next) => {
   try {
-    const { userId } = req.auth;
+    const { userId } = req.auth();
 
     // Check if userId exists
     if (!userId) {
