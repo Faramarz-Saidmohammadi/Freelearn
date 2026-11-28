@@ -35,8 +35,11 @@ function Player() {
     loading: courseLoading,
     error: courseError,
   } = useCourseData(id, "enrolled");
-  const { courseProgress, fetchProgress, markLectureCompleted } =
-    useCourseProgress(id, backendUrl, getToken);
+  const { courseProgress, fetchProgress } = useCourseProgress(
+    id,
+    backendUrl,
+    getToken,
+  );
 
   const [playerData, setPlayerData] = useState(null);
   const [openSections, setOpenSections] = useState(new Set());
@@ -279,7 +282,7 @@ function Player() {
           courseId={id}
           onClose={handleClose}
           showMarkComplete={true}
-          onMarkComplete={markLectureCompleted}
+          onMarkedComplete={fetchProgress}
           isCompleted={completedLectureIds.includes(playerData.lectureId)}
         />
       )}

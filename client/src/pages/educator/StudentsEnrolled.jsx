@@ -61,16 +61,13 @@ function StudentsEnrolled() {
               </th>
               <th className="px-4 py-3 font-semibold">Student Name</th>
               <th className="px-4 py-3 font-semibold">Course Title</th>
-              <th className="px-4 py-3 font-semibold hidden sm:table-cell">
-                Date
-              </th>
             </tr>
           </thead>
 
           <tbody className="text-sm text-gray-500">
             {enrolledStudents.length === 0 ? (
               <tr>
-                <td colSpan="4" className="p-0">
+                <td colSpan="3" className="p-0">
                   <EmptySection
                     imageSrc={assets.student}
                     title="No Students Enrolled Yet"
@@ -84,7 +81,7 @@ function StudentsEnrolled() {
                 const student = item?.student || {};
                 const studentName = student?.name || "Unknown Student";
                 const studentImage =
-                  student?.imageUrl || assets.user_default || assets.student;
+                  student?.imageUrl || assets.user_icon;
 
                 return (
                   <tr key={item?._id || index} className="border-b border-gray-500/20">
@@ -98,8 +95,7 @@ function StudentsEnrolled() {
                         alt="Student"
                         className="w-8 h-9 rounded-full object-cover"
                         onError={(e) => {
-                          e.currentTarget.src =
-                            assets.user_default || assets.student;
+                          e.currentTarget.src = assets.user_icon;
                         }}
                       />
                       <span className="truncate">{studentName}</span>
@@ -107,12 +103,6 @@ function StudentsEnrolled() {
 
                     <td className="px-4 py-3 truncate">
                       {item?.courseTitle || "Unknown Course"}
-                    </td>
-
-                    <td className="px-4 py-3 hidden sm:table-cell">
-                      {item?.purchaseDate
-                        ? new Date(item.purchaseDate).toLocaleDateString()
-                        : "--"}
                     </td>
                   </tr>
                 );

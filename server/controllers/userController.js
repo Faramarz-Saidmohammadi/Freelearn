@@ -1,9 +1,10 @@
+import mongoose from "mongoose";
 import Course from "../models/Course.js";
 import User from "../models/User.js";
 import CourseProgress from "../models/CourseProgress.js";
 import { clerkClient } from "@clerk/express";
 
-const getUserId = (req) => req?.auth?.userId;
+const getUserId = (req) => req.auth()?.userId;
 
 // ✅ helper: create user in DB if not exists
 const ensureUserExists = async (userId) => {
@@ -108,6 +109,12 @@ export const enrollCourse = async (req, res) => {
       return res
         .status(400)
         .json({ success: false, message: "courseId is required" });
+    }
+
+    if (!mongoose.isValidObjectId(courseId)) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid course ID" });
     }
 
     const userData = await ensureUserExists(userId);
@@ -281,6 +288,12 @@ export const addUserRating = async (req, res) => {
 
     if (!courseId || !rating || rating < 1 || rating > 5) {
       return res.status(400).json({ success: false, message: "Invalid input" });
+    }
+
+    if (!mongoose.isValidObjectId(courseId)) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid course ID" });
     }
 
     const courseData = await Course.findById(courseId);

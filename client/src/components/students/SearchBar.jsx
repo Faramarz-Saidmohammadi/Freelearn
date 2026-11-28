@@ -16,7 +16,7 @@ function SearchBar({ data }) {
     if (location.pathname.startsWith("/course-list")) {
       const timer = setTimeout(() => {
         if (input.trim()) {
-          navigate(`/course-list/${input}`);
+          navigate(`/course-list/${encodeURIComponent(input)}`);
         } else {
           navigate("/course-list");
         }
@@ -28,7 +28,7 @@ function SearchBar({ data }) {
 
   const onSearchHandler = (e) => {
     e.preventDefault();
-    navigate(`/course-list/${input}`);
+    navigate(`/course-list/${encodeURIComponent(input)}`);
   };
 
   return (

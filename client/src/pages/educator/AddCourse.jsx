@@ -376,7 +376,7 @@ function AddCourse() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="bg-black text-white w-[3/4] py-3 px-8 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-black text-white w-3/4 py-3 px-8 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? "Creating FREE Course..." : "Create FREE Course"}
         </button>

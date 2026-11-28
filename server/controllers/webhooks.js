@@ -32,13 +32,18 @@ export const clerkwebhook = async (req, res) => {
     switch (type) {
       case "user.created": {
         const userData = {
-          _id: data.id,
           email: data.email_addresses?.[0]?.email_address || "",
-          name: `${data.first_name || ""} ${data.last_name || ""}`.trim(),
+          name:
+            `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+            "New User",
           imageUrl: data.image_url || "",
         };
 
-        await User.create(userData);
+        // Upsert: the user may already exist (created by ensureUserExists)
+        await User.findByIdAndUpdate(data.id, userData, {
+          upsert: true,
+          new: true,
+        });
 
         return res.status(200).json({
           status: "success",

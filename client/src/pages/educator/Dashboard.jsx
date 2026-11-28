@@ -114,7 +114,7 @@ function Dashboard() {
                   enrolledStudentsData.map((item, index) => {
                     const student = item?.student || {};
                     const studentName = student?.name || "Unknown Student";
-                    const studentImage = student?.imageUrl || assets.user_default || assets.cat;
+                    const studentImage = student?.imageUrl || assets.user_icon;
 
                     return (
                       <tr key={item?._id || index} className="border-b border-gray-500/20">
@@ -126,7 +126,7 @@ function Dashboard() {
                             alt="Profile"
                             className="w-9 h-9 rounded-full object-cover"
                             onError={(e) => {
-                              e.currentTarget.src = assets.user_default || assets.cat;
+                              e.currentTarget.src = assets.user_icon;
                             }}
                           />
                           <span className="truncate">{studentName}</span>

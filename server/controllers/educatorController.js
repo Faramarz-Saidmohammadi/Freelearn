@@ -5,7 +5,28 @@ import Course from "../models/Course.js";
 import User from "../models/User.js";
 
 // ✅ helper: get clerk userId safely
-const getUserId = (req) => req?.auth?.userId;
+const getUserId = (req) => req.auth()?.userId;
+
+// Build the list of { student, courseTitle } for all given courses
+const buildEnrolledStudentsData = async (courses) => {
+  const enrolledStudentsData = [];
+
+  for (const course of courses) {
+    const students = await User.find(
+      { _id: { $in: course.enrolledStudents || [] } },
+      "name imageUrl"
+    );
+
+    students.forEach((student) => {
+      enrolledStudentsData.push({
+        student,
+        courseTitle: course.courseTitle,
+      });
+    });
+  }
+
+  return enrolledStudentsData;
+};
 
 // ✅ Update role to educator
 export const updateRoleToEducator = async (req, res) => {
@@ -182,11 +203,14 @@ export const educatorDashboardData = async (req, res) => {
       totalStudents += course.enrolledStudents?.length || 0;
     });
 
+    const enrolledStudentsData = await buildEnrolledStudentsData(courses);
+
     return res.status(200).json({
       status: "success",
       data: {
         totalCourses,
         totalStudents,
+        enrolledStudentsData,
       },
     });
   } catch (error) {
@@ -208,21 +232,7 @@ export const getEnrolledStudentsData = async (req, res) => {
 
     const courses = await Course.find({ educator: userId });
 
-    const enrolledStudentsData = [];
-
-    for (const course of courses) {
-      const students = await User.find(
-        { _id: { $in: course.enrolledStudents || [] } },
-        "name imageUrl"
-      );
-
-      students.forEach((student) => {
-        enrolledStudentsData.push({
-          student,
-          courseTitle: course.courseTitle,
-        });
-      });
-    }
+    const enrolledStudentsData = await buildEnrolledStudentsData(courses);
 
     return res.status(200).json({
       status: "success",

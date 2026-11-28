@@ -17,7 +17,7 @@ const AddLectureModal = ({ isOpen, onClose, onAddLecture }) => {
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
 
-  const cloudName = import.meta.env.VITE_CLOUDINARY_NAME;
+  const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
   const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
   const handleAddLecture = async () => {
