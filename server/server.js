@@ -137,20 +137,10 @@ await connectCloudinary();
 app.use(
   cors({
     origin: (origin, callback) => {
-      const allowedOrigins = [
-        "http://localhost:5173",
-        "http://localhost:5174",
-      ];
-
-      // ✅ Allow requests that have no origin (Postman, backend-to-backend)
+      // Allow requests that have no origin (Postman, server-to-server)
       if (!origin) return callback(null, true);
 
-      // ✅ Allow frontend origins listed above
-      if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-
-      // ✅ Allow localhost/127.0.0.1 on any dev port (e.g. 5175, 5176)
+      // Allow localhost / 127.0.0.1 on any port (local development)
       const isLocalDevOrigin =
         /^http:\/\/localhost:\d+$/.test(origin) ||
         /^http:\/\/127\.0\.0\.1:\d+$/.test(origin);
@@ -158,13 +148,12 @@ app.use(
         return callback(null, true);
       }
 
-      // ✅ Allow Vercel preview/production frontends
-      const isVercelOrigin = /^https:\/\/.+\.vercel\.app$/.test(origin);
-      if (isVercelOrigin) {
+      // Allow the deployed frontend (set FRONTEND_URL in .env)
+      if (process.env.FRONTEND_URL && origin === process.env.FRONTEND_URL) {
         return callback(null, true);
       }
 
-      // ❌ Block everything else
+      // Block everything else
       return callback(new Error("Not allowed by CORS"));
     },
     credentials: true, // ✅ Allow cookies/auth headers

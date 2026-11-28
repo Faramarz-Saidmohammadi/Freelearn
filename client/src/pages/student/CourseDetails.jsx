@@ -155,6 +155,8 @@ function CourseDetails() {
           </h1>
 
           {showFullDesc ? (
+            // Note: this HTML comes from the educator's editor. Sanitize it
+            // (e.g. with DOMPurify) if untrusted educators can create courses.
             <p
               className="pt-4 md:text-base text-small break-words"
               dangerouslySetInnerHTML={{ __html: courseData.courseDescription }}
@@ -286,6 +288,7 @@ function CourseDetails() {
             <h3 className="text-xl font-semibold text-gray-800">
               Course Description
             </h3>
+            {/* Note: educator HTML, see the sanitize note above */}
             <p
               className="pt-3 rich-text break-words"
               dangerouslySetInnerHTML={{
