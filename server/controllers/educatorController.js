@@ -121,8 +121,6 @@ export const addCourse = async (req, res) => {
     // ✅ Force free system
     parsedCourseData.educator = userId;
     parsedCourseData.isPublished = true;
-    parsedCourseData.coursePrice = 0;
-    parsedCourseData.discount = 0;
 
     // ✅ Make sure backend always saves correct fields
     parsedCourseData.courseTitle = finalTitle;

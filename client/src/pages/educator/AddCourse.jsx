@@ -46,11 +46,7 @@ function AddCourse() {
         chapterId: crypto.randomUUID(),
         chapterTitle: title,
         chapterContent: [],
-        collapsed: false,
-        chapterOrder:
-          formState.chapters.length > 0
-            ? formState.chapters[formState.chapters.length - 1].chapterOrder + 1
-            : 1,
+        collapsed: false, // UI only, not sent to the server
       };
       dispatch({ type: COURSE_ACTIONS.ADD_CHAPTER, payload: newChapter });
     }
@@ -71,14 +67,9 @@ function AddCourse() {
     setShowLectureModal(true);
   };
 
-  const getCurrentChapter = () => {
-    return formState.chapters.find((ch) => ch.chapterId === currentChapterId);
-  };
-
   const handleAddLecture = (lectureData) => {
     const newLecture = {
       ...lectureData,
-      lectureOrder: getCurrentChapter()?.chapterContent.length + 1 || 1,
       lectureId: crypto.randomUUID(),
     };
 
@@ -151,11 +142,13 @@ function AddCourse() {
       const courseData = {
         courseTitle: formState.courseTitle,
         courseDescription: descriptionHtml,
-        courseContent: formState.chapters,
-
-        // ✅ optional extra info (safe if schema ignores)
-        coursePrice: 0,
-        discount: 0,
+        // Send only the chapter fields the server stores
+        // ("collapsed" is only used by the form UI)
+        courseContent: formState.chapters.map((chapter) => ({
+          chapterId: chapter.chapterId,
+          chapterTitle: chapter.chapterTitle,
+          chapterContent: chapter.chapterContent,
+        })),
         isPublished: true,
       };
 

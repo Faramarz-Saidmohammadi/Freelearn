@@ -2,7 +2,6 @@ import logo from "./logo.svg";
 import logo_dark from "./logo_dark.svg";
 import search_icon from "./search_icon.svg";
 import cross_icon from "./cross_icon.svg";
-import upload_area from "./upload_area.svg";
 import sketch from "./sketch.svg";
 import star from "./rating_star.svg";
 import star_blank from "./star_dull_icon.svg";
@@ -23,7 +22,6 @@ import instagram_icon from "./instagram_icon.svg";
 import twitter_icon from "./twitter_icon.svg";
 import file_upload_icon from "./file_upload_icon.svg";
 import appointments_icon from "./appointments_icon.svg";
-import earning_icon from "./earning_icon.svg";
 import dropdown_icon from "./dropdown_icon.svg";
 import patients_icon from "./patients_icon.svg";
 import play_icon from "./play_icon.svg";
@@ -49,7 +47,6 @@ export const assets = {
   // Icons
   search_icon,
   cross_icon,
-  upload_area,
   sketch,
   star,
   star_blank,
@@ -67,7 +64,6 @@ export const assets = {
   twitter_icon,
   file_upload_icon,
   appointments_icon,
-  earning_icon,
   dropdown_icon,
   patients_icon,
   play_icon,

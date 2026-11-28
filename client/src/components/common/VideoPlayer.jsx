@@ -12,7 +12,6 @@ export default function VideoPlayer({
   onClose,
   showMarkComplete = true,
   isCompleted = false,
-  onMarkComplete,
   onMarkedComplete,
 }) {
   const { backendUrl } = useAppConfig();
@@ -130,7 +129,6 @@ export default function VideoPlayer({
 
       if (data.status === "success") {
         toast.success("Lecture added to watched list.");
-        onMarkComplete?.(lecture.lectureId);
         onMarkedComplete?.(lecture.lectureId);
       } else {
         toast.error(data.message || "Failed to save progress");

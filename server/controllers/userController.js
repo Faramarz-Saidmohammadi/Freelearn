@@ -157,40 +157,6 @@ export const enrollCourse = async (req, res) => {
 };
 
 // ✅ Update User Course Progress
-// export const updateUserCourseProgress = async (req, res) => {
-//   try {
-//     const { userId } = await req.auth();
-//     const { courseId, lectureId } = req.body;
-
-//     const progressData = await CourseProgress.findOne({ userId, courseId });
-
-//     if (progressData) {
-//       if (progressData.lectureCompleted.includes(lectureId)) {
-//         return res.status(200).json({
-//           status: "success",
-//           message: "Lecture already marked as completed",
-//         });
-//       }
-
-//       progressData.lectureCompleted.push(lectureId);
-//       await progressData.save();
-//     } else {
-//       await CourseProgress.create({
-//         userId,
-//         courseId,
-//         lectureCompleted: [lectureId],
-//       });
-//     }
-
-//     res.status(200).json({
-//       status: "success",
-//       message: "Lecture marked as completed",
-//     });
-//   } catch (error) {
-//     console.error("Update course progress error:", error);
-//     res.status(500).json({ success: false, message: error.message });
-//   }
-// };
 export const updateUserCourseProgress = async (req, res) => {
   try {
     const userId = getUserId(req);

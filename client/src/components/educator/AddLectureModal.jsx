@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import axios from "axios";
 import { assets } from "../../assets/assets";
 import { isValidYouTubeUrl } from "../../utils/VideoHelpers";
+import { useAppConfig } from "../../context/AppContext";
 
 const AddLectureModal = ({ isOpen, onClose, onAddLecture }) => {
   const [lectureDetails, setLectureDetails] = useState({
@@ -17,8 +18,7 @@ const AddLectureModal = ({ isOpen, onClose, onAddLecture }) => {
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
 
-  const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-  const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+  const { cloudinaryName, cloudinaryUploadPreset } = useAppConfig();
 
   const handleAddLecture = async () => {
     try {
@@ -56,12 +56,12 @@ const AddLectureModal = ({ isOpen, onClose, onAddLecture }) => {
         try {
           const formData = new FormData();
           formData.append("file", videoFile);
-          formData.append("upload_preset", uploadPreset);
+          formData.append("upload_preset", cloudinaryUploadPreset);
           formData.append("resource_type", "video");
           formData.append("folder", "courses/videos");
 
           const response = await axios.post(
-            `https://api.cloudinary.com/v1_1/${cloudName}/video/upload`,
+            `https://api.cloudinary.com/v1_1/${cloudinaryName}/video/upload`,
             formData,
             {
               onUploadProgress: (progressEvent) => {
