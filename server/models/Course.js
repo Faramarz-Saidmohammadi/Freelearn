@@ -31,12 +31,12 @@ const courseSchema = new mongoose.Schema(
     courseDescription: { type: String, default: "" },
     courseThumbnail: { type: String, default: "" },
 
-    // ✅ educator id from Clerk
+    // educator id from Clerk
     educator: { type: String, ref: "User", required: true },
 
     courseContent: { type: [chapterSchema], default: [] },
 
-    // ✅ ratings
+    // ratings
     courseRatings: {
       type: [
         {
@@ -47,10 +47,10 @@ const courseSchema = new mongoose.Schema(
       default: [],
     },
 
-    // ✅ enrolled student ids
+    // enrolled student ids
     enrolledStudents: { type: [String], default: [] },
 
-    // ✅ FREE system
+    // FREE system
     isPublished: { type: Boolean, default: true },
   },
   { timestamps: true }

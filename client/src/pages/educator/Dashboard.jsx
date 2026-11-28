@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAppConfig } from "../../context/AppContext";
 import { useAuth } from "../../context/AuthContext";
 import { assets } from "../../assets/assets";
@@ -11,10 +11,10 @@ function Dashboard() {
   const { backendUrl } = useAppConfig();
   const { isEducator, getToken } = useAuth();
 
-  // ✅ Always keep dashboardData as object OR null
+  // null until the data is loaded
   const [dashboardData, setDashboardData] = useState(null);
 
-  const fetchDashboardData = async () => {
+  const fetchDashboardData = useCallback(async () => {
     try {
       const token = await getToken();
 
@@ -23,7 +23,7 @@ function Dashboard() {
       });
 
       if (data?.status === "success") {
-        // ✅ Ensure safe defaults to prevent crash
+        // Ensure safe defaults to prevent crash
         setDashboardData({
           enrolledStudentsData: Array.isArray(data?.data?.enrolledStudentsData)
             ? data.data.enrolledStudentsData
@@ -36,17 +36,17 @@ function Dashboard() {
     } catch (error) {
       toast.error(error?.response?.data?.message || error.message || "Something went wrong.");
     }
-  };
+  }, [backendUrl, getToken]);
 
   useEffect(() => {
     if (!isEducator) return;
     fetchDashboardData();
-  }, [isEducator]);
+  }, [isEducator, fetchDashboardData]);
 
-  // ✅ Loading state
+  // Loading state
   if (!dashboardData) return <Loading />;
 
-  // ✅ Safe arrays
+  // Safe arrays
   const enrolledStudentsData = dashboardData.enrolledStudentsData || [];
   const totalCourses = dashboardData.totalCourses || 0;
 
@@ -75,7 +75,7 @@ function Dashboard() {
             </div>
           </div>
 
-          {/* ✅ FREELEARN Badge */}
+          {/* FREELEARN Badge */}
           <div className="flex items-center gap-3 shadow-card border border-green-700 p-4 w-57 rounded-md bg-green-50">
             <img src={assets.green_check} className="p-1 w-10" alt="free" />
             <div>

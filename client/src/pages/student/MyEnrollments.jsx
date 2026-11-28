@@ -9,6 +9,7 @@ import { useAuth } from "../../context/AuthContext";
 import {
   calculateCourseDuration,
   calculateNumOfLectures,
+  isValidCourseId,
 } from "../../utils/courseHelpers";
 import Footer from "../../components/students/Footer";
 import EmptySection from "../../components/common/EmptySection";
@@ -18,10 +19,6 @@ import { assets } from "../../assets/assets";
 const getCourseId = (course) => {
   const courseId = course?._id ?? course?.id ?? course?.courseId;
   return courseId ? String(courseId) : "";
-};
-
-const isValidCourseId = (courseId) => {
-  return Boolean(courseId && courseId !== "undefined" && courseId !== "null");
 };
 
 function MyEnrollments() {

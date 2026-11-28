@@ -1,4 +1,4 @@
-// ✅ FREE SYSTEM (NO PRICE / NO DISCOUNT)
+// Form state for the Add Course page (all courses are free)
 
 // Action types
 export const COURSE_ACTIONS = {

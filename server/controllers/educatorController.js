@@ -4,7 +4,7 @@ import cloudinary from "../configs/cloudinary.js";
 import Course from "../models/Course.js";
 import User from "../models/User.js";
 
-// ✅ helper: get clerk userId safely
+// Helper: get the Clerk userId of the current request
 const getUserId = (req) => req.auth()?.userId;
 
 // Build the list of { student, courseTitle } for all given courses
@@ -28,7 +28,7 @@ const buildEnrolledStudentsData = async (courses) => {
   return enrolledStudentsData;
 };
 
-// ✅ Update role to educator
+// Update role to educator
 export const updateRoleToEducator = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -53,7 +53,7 @@ export const updateRoleToEducator = async (req, res) => {
   }
 };
 
-// ✅ Add New Course (FREELEARN)
+// Add a new course
 export const addCourse = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -95,8 +95,7 @@ export const addCourse = async (req, res) => {
       });
     }
 
-    // ✅ FIX: Accept courseDescription as shortDesc
-    // Your frontend sends: courseTitle + courseDescription + courseContent
+    // Read title and description (older field names are also accepted)
     const finalTitle = parsedCourseData.courseTitle || parsedCourseData.title || "";
     const finalDesc =
       parsedCourseData.courseDescription ||
@@ -118,15 +117,15 @@ export const addCourse = async (req, res) => {
       });
     }
 
-    // ✅ Force free system
+    // Force free system
     parsedCourseData.educator = userId;
     parsedCourseData.isPublished = true;
 
-    // ✅ Make sure backend always saves correct fields
+    // Make sure backend always saves correct fields
     parsedCourseData.courseTitle = finalTitle;
     parsedCourseData.courseDescription = finalDesc;
 
-    // ✅ Upload to Cloudinary
+    // Upload to Cloudinary
     const imageUpload = await cloudinary.uploader.upload(imageFile.path, {
       folder: process.env.CLOUDINARY_FOLDER || "lms",
     });
@@ -134,7 +133,7 @@ export const addCourse = async (req, res) => {
 
     const newCourse = await Course.create(parsedCourseData);
 
-    // ✅ Delete temp uploaded file
+    // Delete temp uploaded file
     try {
       await fs.promises.unlink(imageFile.path);
     } catch (err) {
@@ -155,7 +154,7 @@ export const addCourse = async (req, res) => {
   }
 };
 
-// ✅ Get Educator Courses
+// Get Educator Courses
 export const getEducatorCourses = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -181,7 +180,7 @@ export const getEducatorCourses = async (req, res) => {
   }
 };
 
-// ✅ Educator Dashboard (FREE system)
+// Educator dashboard stats
 export const educatorDashboardData = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -217,7 +216,7 @@ export const educatorDashboardData = async (req, res) => {
   }
 };
 
-// ✅ Get Enrolled Students Data (FREE system)
+// Get enrolled students data
 export const getEnrolledStudentsData = async (req, res) => {
   try {
     const userId = getUserId(req);

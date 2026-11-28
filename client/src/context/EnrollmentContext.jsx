@@ -9,12 +9,13 @@ import {
 import { useAuth as useClerkAuth } from "@clerk/clerk-react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useAppConfig } from "./AppContext";
 
 const EnrollmentContext = createContext();
 
 export const EnrollmentProvider = ({ children }) => {
   const { getToken, isLoaded, isSignedIn } = useClerkAuth();
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const { backendUrl } = useAppConfig();
 
   const [enrolledCourses, setEnrolledCourses] = useState([]);
   const [loading, setLoading] = useState(true);

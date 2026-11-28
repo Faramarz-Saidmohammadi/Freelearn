@@ -76,7 +76,7 @@ export const assets = {
   profile_img_3,
 };
 
-// ✅ Testimonials only (Safe & Useful)
+// Testimonials shown on the home page
 export const dummyTestimonial = [
   {
     name: "Sarah Thompson",

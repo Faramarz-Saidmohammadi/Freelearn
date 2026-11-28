@@ -5,7 +5,10 @@ import humanizeDuration from "humanize-duration";
 import { assets } from "../../assets/assets";
 import { useCourseData } from "../../hooks/useCourseData";
 import { useCourseProgress } from "../../hooks/useCourseProgress";
-import { calculateChapterTime } from "../../utils/courseHelpers";
+import {
+  calculateChapterTime,
+  isValidCourseId,
+} from "../../utils/courseHelpers";
 import { useAuth } from "../../context/AuthContext";
 import { useAppConfig } from "../../context/AppContext";
 
@@ -13,15 +16,6 @@ import Loading from "../../components/students/Loading";
 import Footer from "../../components/students/Footer";
 import Rating from "../../components/students/Rating";
 import VideoPlayer from "../../components/common/VideoPlayer";
-
-const isValidCourseId = (courseId) => {
-  return Boolean(
-    courseId &&
-      String(courseId).trim() &&
-      String(courseId) !== "undefined" &&
-      String(courseId) !== "null",
-  );
-};
 
 function Player() {
   const { id } = useParams();

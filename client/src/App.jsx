@@ -37,7 +37,7 @@ function App() {
         <Route path="/player/:id" element={<Player />} />
         <Route path="/loading/:path" element={<Loading />} />
 
-        {/* Educator (Nested Routes ✅) */}
+        {/* Educator (nested routes) */}
         <Route path="/educator" element={<Educator />}>
           <Route index element={<Dashboard />} />
           <Route path="add-course" element={<AddCourse />} />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Loading from "../../components/students/Loading";
 import { useAppConfig } from "../../context/AppContext";
 import { useAuth } from "../../context/AuthContext";
@@ -8,14 +8,14 @@ import EmptySection from "../../components/common/EmptySection";
 import { assets } from "../../assets/assets";
 
 function StudentsEnrolled() {
-  // ✅ use [] not null (safe)
+  // List of { student, courseTitle } items
   const [enrolledStudents, setEnrolledStudents] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const { backendUrl } = useAppConfig();
   const { getToken, isEducator } = useAuth();
 
-  const fetchEnrolledStudents = async () => {
+  const fetchEnrolledStudents = useCallback(async () => {
     try {
       setLoading(true);
 
@@ -27,7 +27,7 @@ function StudentsEnrolled() {
       );
 
       if (data?.status === "success") {
-        // ✅ FIX: backend returns enrolledStudentsData not enrolledStudents
+        // The server sends the list as enrolledStudentsData
         const list = data?.data?.enrolledStudentsData;
 
         setEnrolledStudents(Array.isArray(list) ? [...list].reverse() : []);
@@ -41,12 +41,12 @@ function StudentsEnrolled() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [backendUrl, getToken]);
 
   useEffect(() => {
     if (!isEducator) return;
     fetchEnrolledStudents();
-  }, [isEducator]);
+  }, [isEducator, fetchEnrolledStudents]);
 
   if (loading) return <Loading />;
 

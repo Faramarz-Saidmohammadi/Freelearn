@@ -1,7 +1,7 @@
 import { dummyTestimonial } from "../../assets/assets";
 import RatingStars from "../common/RatingStars";
 
-function TestemonialsSection() {
+function TestimonialsSection() {
   return (
     <div className="pb-14 px-8 md:px-0">
       <h2 className="text-3xl font-medium text-gray-800">Testimonials</h2>
@@ -51,4 +51,4 @@ function TestemonialsSection() {
   );
 }
 
-export default TestemonialsSection;
+export default TestimonialsSection;

@@ -11,16 +11,16 @@ import {
 
 const userRouter = express.Router();
 
-// ✅ Protected routes (must have token)
+// Protected routes (must have token)
 userRouter.get("/profile", requireAuth(), getUserData);
 userRouter.get("/enrolled-courses", requireAuth(), userEnrolledCourses);
 userRouter.post("/enroll", requireAuth(), enrollCourse);
 
-// ✅ Progress
+// Progress
 userRouter.post("/update-course-progress", requireAuth(), updateUserCourseProgress);
 userRouter.post("/get-course-progress", requireAuth(), getUserCourseProgress);
 
-// ✅ Ratings
+// Ratings
 userRouter.post("/add-rating", requireAuth(), addUserRating);
 
 export default userRouter;

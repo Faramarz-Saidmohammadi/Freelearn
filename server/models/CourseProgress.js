@@ -7,16 +7,16 @@ const courseProgressSchema = new mongoose.Schema(
 
     completed: { type: Boolean, default: false },
 
-    // ✅ List of completed lectures (watched >= 90%)
+    // List of completed lectures (watched >= 90%)
     lectureCompleted: { type: [String], default: [] },
 
-    // ✅ Store best watched % for each lecture
+    // Store best watched % for each lecture
     lectureWatchPercent: { type: Map, of: Number, default: {} },
   },
   { timestamps: true, minimize: false },
 );
 
-// ✅ Prevent duplicates
+// Prevent duplicates
 courseProgressSchema.index({ userId: 1, courseId: 1 }, { unique: true });
 
 const CourseProgress =

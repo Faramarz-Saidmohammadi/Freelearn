@@ -1,15 +1,7 @@
 import { useState, useCallback } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
-
-const isValidCourseId = (courseId) => {
-  return Boolean(
-    courseId &&
-      String(courseId).trim() &&
-      String(courseId) !== "undefined" &&
-      String(courseId) !== "null",
-  );
-};
+import { isValidCourseId } from "../utils/courseHelpers";
 
 const emptyProgress = {
   lectureCompleted: [],

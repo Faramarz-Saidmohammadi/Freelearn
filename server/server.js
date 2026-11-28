@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-dotenv.config(); // ✅ Load environment variables from .env file
+dotenv.config(); // Load environment variables from .env file
 
 import express from "express";
 import cors from "cors";
@@ -14,19 +14,18 @@ import router from "./routes/educatorRoutes.js";
 import courseRouter from "./routes/courseRoutes.js";
 import userRouter from "./routes/userRoutes.js";
 
-// ✅ Initialize Express app
+// Initialize Express app
 const app = express();
 
-// ✅ Connect to MongoDB
+// Connect to MongoDB
 await connectDB();
 
-// ✅ Connect to Cloudinary (for uploading images/videos)
+// Connect to Cloudinary (for uploading images/videos)
 await connectCloudinary();
 
 /**
- * ✅ CORS Configuration
- * This allows your frontend (React/Vite) to communicate with your backend.
- * You only allow local frontend URLs because you said you don't use Vercel.
+ * CORS Configuration
+ * Only the frontend (local development or FRONTEND_URL) can call this API.
  */
 app.use(
   cors({
@@ -50,41 +49,41 @@ app.use(
       // Block everything else
       return callback(new Error("Not allowed by CORS"));
     },
-    credentials: true, // ✅ Allow cookies/auth headers
+    credentials: true, // Allow cookies/auth headers
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
 /**
- * ✅ Clerk Webhook Route
+ * Clerk Webhook Route
  * IMPORTANT: Clerk webhooks need RAW BODY for signature verification.
  * That’s why we use express.raw() here.
  * This route must be ABOVE express.json()
  */
 app.post("/clerk", express.raw({ type: "application/json" }), clerkwebhook);
 
-// ✅ JSON parser for all normal API routes
+// JSON parser for all normal API routes
 app.use(express.json());
 
-// ✅ Clerk Authentication Middleware (protects and verifies users)
+// Clerk Authentication Middleware (protects and verifies users)
 app.use(clerkMiddleware());
 
 /**
- * ✅ Test Route
- * This helps you check if your backend is running correctly.
+ * Test Route
+ * Quick check that the server is running.
  */
 app.get("/", (req, res) => {
   res.send("API is running...");
 });
 
-// ✅ Main API Routes
+// Main API Routes
 app.use("/api/educator", router);
 app.use("/api/courses", courseRouter);
 app.use("/api/user", userRouter);
 
 /**
- * ✅ 404 Not Found Handler
+ * 404 Not Found Handler
  * Runs if no API route matches the request URL
  */
 app.use((req, res, next) => {
@@ -94,7 +93,7 @@ app.use((req, res, next) => {
 });
 
 /**
- * ✅ Global Error Handler
+ * Global Error Handler
  * This catches and sends errors in a clean JSON format
  */
 app.use((err, req, res, next) => {
@@ -106,10 +105,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-// ✅ Server Port
+// Server Port
 const PORT = process.env.PORT || 5000;
 
-// ✅ Start Backend Server
+// Start Backend Server
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });

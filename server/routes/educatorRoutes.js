@@ -14,14 +14,14 @@ import {
 const router = express.Router();
 
 /**
- * ✅ EDUCATOR ROUTES
+ * EDUCATOR ROUTES
  * Base path: /api/educator
  */
 
-// ✅ Update role to educator (Clerk protected)
+// Update role to educator (Clerk protected)
 router.post("/update-role", requireAuth(), updateRoleToEducator);
 
-// ✅ Add new course (Clerk protected + accepts multipart image)
+// Add new course (Clerk protected + accepts multipart image)
 router.post(
   "/add-course",
   requireAuth(),
@@ -30,13 +30,13 @@ router.post(
   addCourse,
 );
 
-// ✅ Get all educator courses
+// Get all educator courses
 router.get("/courses", requireAuth(), protectEducator, getEducatorCourses);
 
-// ✅ Educator dashboard stats
+// Educator dashboard stats
 router.get("/dashboard", requireAuth(), protectEducator, educatorDashboardData);
 
-// ✅ Enrolled students list (Free LMS)
+// Enrolled students list (Free LMS)
 router.get(
   "/enrolled-students",
   requireAuth(),

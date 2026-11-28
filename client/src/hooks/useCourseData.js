@@ -4,32 +4,7 @@ import { toast } from "react-toastify";
 import { useAppConfig } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
 import { useEnrollments } from "../context/EnrollmentContext";
-
-const isValidCourseId = (courseId) => {
-  return Boolean(
-    courseId &&
-      String(courseId).trim() &&
-      String(courseId) !== "undefined" &&
-      String(courseId) !== "null",
-  );
-};
-
-const normalizeCourse = (course) => {
-  if (!course) return null;
-
-  return {
-    ...course,
-    courseContent: Array.isArray(course.courseContent)
-      ? course.courseContent
-      : [],
-    courseRatings: Array.isArray(course.courseRatings)
-      ? course.courseRatings
-      : [],
-    enrolledStudents: Array.isArray(course.enrolledStudents)
-      ? course.enrolledStudents
-      : [],
-  };
-};
+import { isValidCourseId, normalizeCourse } from "../utils/courseHelpers";
 
 export const useCourseData = (courseId, source = "all_courses") => {
   const { backendUrl } = useAppConfig();

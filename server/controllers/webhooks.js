@@ -1,7 +1,7 @@
 import { Webhook } from "svix";
 import User from "../models/User.js";
 
-// ✅ Clerk Webhook Controller (ONLY)
+// Clerk webhook: keeps the User collection in sync with Clerk
 export const clerkwebhook = async (req, res) => {
   try {
     const secret = process.env.CLERK_WEBHOOK_SECRET;
@@ -15,20 +15,20 @@ export const clerkwebhook = async (req, res) => {
 
     const wh = new Webhook(secret);
 
-    // ✅ req.body is Buffer because of express.raw()
+    // req.body is Buffer because of express.raw()
     const payload = req.body.toString("utf8");
 
-    // ✅ Verify Signature
+    // Verify Signature
     wh.verify(payload, {
       "svix-id": req.headers["svix-id"],
       "svix-timestamp": req.headers["svix-timestamp"],
       "svix-signature": req.headers["svix-signature"],
     });
 
-    // ✅ Parse JSON payload
+    // Parse JSON payload
     const { data, type } = JSON.parse(payload);
 
-    // ✅ Handle events
+    // Handle events
     switch (type) {
       case "user.created": {
         const userData = {

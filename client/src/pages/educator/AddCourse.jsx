@@ -16,7 +16,7 @@ import {
 } from "../../reducers/courseFormReducer";
 
 function AddCourse() {
-  // ✅ Router
+  // Router
   const navigate = useNavigate();
 
   // Refs
@@ -39,7 +39,7 @@ function AddCourse() {
   const [currentChapterId, setCurrentChapterId] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // ✅ Chapter handlers
+  // Chapter handlers
   const handleAddChapter = (title) => {
     if (title) {
       const newChapter = {
@@ -61,7 +61,7 @@ function AddCourse() {
     dispatch({ type: COURSE_ACTIONS.TOGGLE_CHAPTER, payload: chapterId });
   };
 
-  // ✅ Lecture handlers
+  // Lecture handlers
   const handleOpenLectureModal = (chapterId) => {
     setCurrentChapterId(chapterId);
     setShowLectureModal(true);
@@ -93,36 +93,36 @@ function AddCourse() {
     });
   };
 
-  // ✅ Form submission (FIXED)
+  // Form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // ✅ validations (matches your backend requirements)
+    // Validation (same rules as the server)
     if (!formState.courseTitle?.trim()) {
       toast.error("Please enter a course title.");
       return;
     }
 
-    // ✅ Quill description required
+    // Quill description required
     const descriptionHtml = quillRef.current?.root?.innerHTML?.trim() || "";
     if (!descriptionHtml || descriptionHtml === "<p><br></p>") {
       toast.error("Please write course description.");
       return;
     }
 
-    // ✅ Thumbnail required (backend requires image)
+    // Thumbnail required (backend requires image)
     if (!formState.image) {
       toast.error("Please select a course thumbnail.");
       return;
     }
 
-    // ✅ At least one chapter required
+    // At least one chapter required
     if (!formState.chapters || formState.chapters.length === 0) {
       toast.error("Please add at least one chapter.");
       return;
     }
 
-    // ✅ Each chapter must have at least one lecture
+    // Each chapter must have at least one lecture
     const emptyChapter = formState.chapters.find(
       (ch) => !ch.chapterContent || ch.chapterContent.length === 0
     );
@@ -138,7 +138,7 @@ function AddCourse() {
     try {
       const token = await getToken();
 
-      // ✅ This structure matches your backend educatorController.js
+      // Course data in the format the server expects
       const courseData = {
         courseTitle: formState.courseTitle,
         courseDescription: descriptionHtml,
@@ -155,7 +155,7 @@ function AddCourse() {
       const formData = new FormData();
       formData.append("courseData", JSON.stringify(courseData));
 
-      // ✅ MUST match upload.single("image") in backend route
+      // Field name must match upload.single("image") on the server
       formData.append("image", formState.image);
 
       const { data } = await axios.post(
@@ -171,13 +171,13 @@ function AddCourse() {
       if (data?.success) {
         toast.success(data.message || "Course created successfully ✅");
 
-        // ✅ reset form
+        // reset form
         dispatch({ type: COURSE_ACTIONS.RESET_FORM });
         if (quillRef.current) {
           quillRef.current.root.innerHTML = "";
         }
 
-        // ✅ navigate after creation
+        // navigate after creation
         navigate("/educator/my-courses");
       } else {
         toast.error(data?.message || "Failed to create course");
@@ -190,7 +190,7 @@ function AddCourse() {
     }
   };
 
-  // ✅ Initialize Quill editor
+  // Initialize Quill editor
   useEffect(() => {
     if (!quillRef.current && editorRef.current) {
       quillRef.current = new Quill(editorRef.current, {
@@ -270,7 +270,7 @@ function AddCourse() {
             />
           </label>
 
-          {/* ✅ FREELEARN Badge */}
+          {/* FREELEARN Badge */}
           <p className="text-green-600 text-sm font-semibold">
             ✅ This course will be published as FREELEARN (100% Free)
           </p>

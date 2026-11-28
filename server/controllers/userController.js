@@ -6,7 +6,7 @@ import { clerkClient } from "@clerk/express";
 
 const getUserId = (req) => req.auth()?.userId;
 
-// ✅ helper: create user in DB if not exists
+// helper: create user in DB if not exists
 const ensureUserExists = async (userId) => {
   let user = await User.findById(userId);
 
@@ -27,7 +27,7 @@ const ensureUserExists = async (userId) => {
   return user;
 };
 
-// ✅ Get User Data
+// Get User Data
 export const getUserData = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -44,7 +44,7 @@ export const getUserData = async (req, res) => {
   }
 };
 
-// ✅ Users Enrolled Courses
+// Users Enrolled Courses
 export const userEnrolledCourses = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -99,7 +99,7 @@ export const userEnrolledCourses = async (req, res) => {
   }
 };
 
-// ✅ FREE ENROLL COURSE
+// Enroll in a course (free)
 export const enrollCourse = async (req, res) => {
   try {
     const { courseId } = req.body;
@@ -126,7 +126,7 @@ export const enrollCourse = async (req, res) => {
         .json({ success: false, message: "Course not found" });
     }
 
-    // ✅ Prevent duplicate enrollment
+    // Prevent duplicate enrollment
     const alreadyEnrolled =
       userData.enrolledCourses?.some((c) => String(c) === String(courseId)) ||
       courseData.enrolledStudents?.some((s) => String(s) === String(userId));
@@ -138,11 +138,11 @@ export const enrollCourse = async (req, res) => {
       });
     }
 
-    // ✅ Add course to user
+    // Add course to user
     userData.enrolledCourses.push(courseData._id);
     await userData.save();
 
-    // ✅ Add user to course (store clerk userId, not ObjectId)
+    // Add user to course (store clerk userId, not ObjectId)
     courseData.enrolledStudents.push(userId);
     await courseData.save();
 
@@ -156,7 +156,7 @@ export const enrollCourse = async (req, res) => {
   }
 };
 
-// ✅ Update User Course Progress
+// Update User Course Progress
 export const updateUserCourseProgress = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -176,10 +176,10 @@ export const updateUserCourseProgress = async (req, res) => {
       });
     }
 
-    // ✅ Normalize percent
+    // Normalize percent
     const percent = Number(watchedPercent || 0);
 
-    // ✅ Find progress doc
+    // Find progress doc
     let progressData = await CourseProgress.findOne({ userId, courseId });
 
     if (!progressData) {
@@ -191,7 +191,7 @@ export const updateUserCourseProgress = async (req, res) => {
       });
     }
 
-    // ✅ Store best percent for this lecture (keep max)
+    // Store best percent for this lecture (keep max)
     const oldPercent = Number(
       progressData.lectureWatchPercent?.get(lectureId) || 0,
     );
@@ -199,7 +199,7 @@ export const updateUserCourseProgress = async (req, res) => {
 
     progressData.lectureWatchPercent.set(lectureId, bestPercent);
 
-    // ✅ Only mark completed if >= 90%
+    // Only mark completed if >= 90%
     const alreadyCompleted = progressData.lectureCompleted.includes(lectureId);
 
     if (bestPercent >= 90 && !alreadyCompleted) {
@@ -208,7 +208,7 @@ export const updateUserCourseProgress = async (req, res) => {
 
     await progressData.save();
 
-    // ✅ Response
+    // Response
     if (bestPercent < 90) {
       return res.status(200).json({
         status: "success",
@@ -228,7 +228,7 @@ export const updateUserCourseProgress = async (req, res) => {
   }
 };
 
-// ✅ Get User Course Progress
+// Get User Course Progress
 export const getUserCourseProgress = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -246,7 +246,7 @@ export const getUserCourseProgress = async (req, res) => {
   }
 };
 
-// ✅ Add User Rating to Course
+// Add User Rating to Course
 export const addUserRating = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -271,7 +271,7 @@ export const addUserRating = async (req, res) => {
 
     const user = await ensureUserExists(userId);
 
-    // ✅ Must be enrolled to rate
+    // Must be enrolled to rate
     const enrolled = user.enrolledCourses.some(
       (c) => String(c) === String(courseId),
     );
